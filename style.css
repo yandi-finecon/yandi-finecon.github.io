@@ -136,7 +136,11 @@ a:hover {
   color: #aaa49b;
 }
 
-.dy-language button {
+.dy-language a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   margin: 0;
   padding: 4px 6px;
   min-width: 34px;
@@ -149,17 +153,17 @@ a:hover {
   white-space: nowrap;
 }
 
-.dy-language [aria-pressed="true"] {
+.dy-language [aria-current="true"] {
   color: var(--dy-language-ink);
   font-weight: 700;
 }
 
-.dy-language:where(:not(:has(button:focus-visible))) [aria-pressed="true"] {
+.dy-language:where(:not(:has(a:focus-visible))) [aria-current="true"] {
   background-color: #edf2f4;
   box-shadow: 0 1px 3px rgb(53 83 104 / 12%);
 }
 
-.dy-language button:is(:focus-visible, :active) {
+.dy-language a:is(:focus-visible, :active) {
   color: var(--dy-language-ink);
   background-color: var(--dy-language-hover);
   box-shadow: var(--dy-language-shadow);
@@ -167,12 +171,12 @@ a:hover {
 }
 
 @media (hover: hover) {
-  .dy-language:where(:hover) button:not(:hover) {
+  .dy-language:where(:hover) a:not(:hover) {
     background-color: transparent;
     box-shadow: none;
   }
 
-  .dy-language button:hover {
+  .dy-language a:hover {
     color: var(--dy-language-ink);
     background-color: var(--dy-language-hover);
     box-shadow: var(--dy-language-shadow);
@@ -181,7 +185,7 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dy-nav a, .dy-nav a:hover, .dy-language button:hover {
+  .dy-nav a, .dy-nav a:hover, .dy-language a:hover {
     transition: none;
   }
 }
@@ -450,10 +454,6 @@ a:hover {
   display: block;
 }
 
-#di-yan-academic[data-page="cv"] .dy-profile {
-  display: none;
-}
-
 #dy-cv {
   max-width: 54rem;
   margin-inline: auto;
@@ -618,7 +618,7 @@ a:hover {
 }
 
 @media (pointer: coarse) {
-  :is(.dy-nav a, .dy-language button, .dy-original summary, .dy-university, .dy-profile-links a) {
+  :is(.dy-nav a, .dy-language a, .dy-original summary, .dy-university, .dy-profile-links a) {
     min-height: 44px;
   }
 
@@ -641,7 +641,7 @@ a:hover {
     gap: 2px;
   }
 
-  .dy-language button {
+  .dy-language a {
     min-width: 30px;
     padding-inline: 2px;
   }
